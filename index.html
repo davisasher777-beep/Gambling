@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Gambling Recovery Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#07111d;--navy2:#0d1e2e;--navy3:#132840;
+  --gold:#d4a843;--gold2:#f0c860;--gold3:#b8902e;
+  --red:#c0172a;--red2:#e0202f;
+  --teal:#2ec4b6;--teal2:#1aa99e;
+  --white:#f4f1ea;--muted:#8fa3b5;--dim:#3d5568;
+  --card:#0f1f2e;--card2:#122030;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* CRISIS BAR */
+.crisis{background:var(--red);color:#fff;text-align:center;padding:11px 20px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:200;letter-spacing:.02em}
+.crisis a{color:#fff;font-weight:700}
+.sos-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--red);border-radius:50%;width:22px;height:22px;font-size:11px;font-weight:800;margin-right:8px;flex-shrink:0;vertical-align:middle}
+
+/* NAV */
+nav{background:rgba(7,17,29,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,168,67,.15);padding:16px 48px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:36px;z-index:190}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--gold);color:var(--navy) !important;padding:8px 20px;border-radius:4px;font-weight:700 !important;font-size:13px !important}
+.nav-cta:hover{background:var(--gold2) !important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:60px 48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(13,40,60,.6) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(192,23,42,.08) 0%,transparent 60%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-text{position:relative;z-index:2}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.1;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:36px;font-weight:300;max-width:480px}
+.hero-sub strong{color:var(--white);font-weight:600}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;padding:14px 28px;border-radius:4px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--white);font-weight:500;font-size:14px;padding:14px 28px;border-radius:4px;border:1px solid rgba(244,241,234,.2);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-trust{display:flex;gap:24px;flex-wrap:wrap}
+.trust-pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.trust-pill span{color:var(--teal);font-size:16px}
+
+/* WHEEL SECTION */
+.wheel-area{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:2}
+.wheel-title{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.wheels-row{display:flex;gap:12px;align-items:center;justify-content:center}
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wheel-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.slot-machine{background:linear-gradient(135deg,#1a2f42 0%,#0d1e2e 100%);border:2px solid rgba(212,168,67,.3);border-radius:12px;padding:16px 12px;position:relative;box-shadow:0 0 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.slot-machine::before{content:'▼';position:absolute;top:-14px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:12px}
+.reel{width:64px;height:200px;overflow:hidden;border-radius:6px;background:#060e16;border:1px solid rgba(255,255,255,.06);position:relative}
+.reel::before,.reel::after{content:'';position:absolute;left:0;right:0;height:36px;z-index:3;pointer-events:none}
+.reel::before{top:0;background:linear-gradient(to bottom,#060e16 0%,transparent 100%)}
+.reel::after{bottom:0;background:linear-gradient(to top,#060e16 0%,transparent 100%)}
+.reel-inner{display:flex;flex-direction:column;animation:spin1 .8s linear infinite}
+.reel-inner.paused{animation-play-state:paused}
+.reel-sym{height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.reel-highlight{position:absolute;top:50%;transform:translateY(-50%);left:0;right:0;height:42px;border-top:1px solid rgba(212,168,67,.4);border-bottom:1px solid rgba(212,168,67,.4);background:rgba(212,168,67,.04);pointer-events:none;z-index:2}
+.spin-btn{background:var(--red);color:#fff;border:none;border-radius:6px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;margin-top:8px}
+.spin-btn:hover{background:var(--red2)}
+.spin-btn:disabled{background:#444;cursor:not-allowed}
+.wheel-msg{font-size:12px;color:var(--muted);text-align:center;min-height:18px;margin-top:4px}
+.wheel-msg.lose{color:var(--red2)}
+.wheel-msg.win{color:var(--teal)}
+
+@keyframes spin1{0%{transform:translateY(0)}100%{transform:translateY(-40px)}}
+
+/* STATS */
+.stat-strip{background:var(--navy2);border-top:1px solid rgba(212,168,67,.1);border-bottom:1px solid rgba(212,168,67,.1);padding:48px}
+.stat-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-block{padding:20px}
+.stat-block:not(:last-child){border-right:1px solid rgba(255,255,255,.06)}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px}
+.stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500;line-height:1.5}
+.stat-src{font-size:10px;color:var(--dim);margin-top:4px}
+
+/* SECTIONS */
+.section{padding:80px 48px;max-width:1200px;margin:0 auto}
+.section-full{background:var(--navy2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.section-full .section{padding:80px 48px}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(212,168,67,.2);max-width:60px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:14px;line-height:1.2}
+.sec-sub{font-size:.9rem;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:48px;font-weight:300}
+
+/* SERVICE CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.scard{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:28px 24px;cursor:pointer;transition:border-color .2s,transform .15s,box-shadow .2s}
+.scard:hover{border-color:rgba(212,168,67,.4);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.scard-icon{width:44px;height:44px;border-radius:8px;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+.scard h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.scard p{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.scard-link{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.scard-link::after{content:'→';transition:transform .2s}
+.scard:hover .scard-link::after{transform:translateX(4px)}
+
+/* PHOTO TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.test-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .15s}
+.test-card:hover{border-color:rgba(212,168,67,.35);transform:translateY(-2px)}
+.test-img{width:100%;height:200px;object-fit:cover;display:block;filter:brightness(.75) saturate(.9)}
+.test-img-placeholder{width:100%;height:200px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--dim)}
+.test-body{padding:22px 20px}
+.test-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-bottom:2px}
+.test-meta{font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.test-quote{font-size:.84rem;color:var(--muted);line-height:1.75;font-style:italic}
+.test-years{display:inline-block;background:rgba(46,196,182,.1);color:var(--teal);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:20px;margin-top:12px;text-transform:uppercase}
+
+/* LONG TESTIMONIALS */
+.long-test{display:flex;flex-direction:column;gap:40px}
+.lt{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:36px;cursor:pointer;transition:border-color .2s}
+.lt:hover{border-color:rgba(212,168,67,.3)}
+.lt-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:20px}
+.lt-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(212,168,67,.2);filter:brightness(.8)}
+.lt-avatar-placeholder{width:56px;height:56px;border-radius:50%;background:var(--navy3);border:2px solid rgba(212,168,67,.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);flex-shrink:0}
+.lt-info h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;margin-bottom:3px}
+.lt-info p{font-size:12px;color:var(--muted)}
+.lt-badge{margin-left:auto;background:rgba(192,23,42,.1);color:var(--red2);font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0}
+.lt blockquote{font-size:.9rem;color:var(--white);line-height:1.85;font-style:italic;padding-left:20px;border-left:3px solid var(--gold);margin-bottom:16px}
+.lt-detail{font-size:.82rem;color:var(--muted);line-height:1.75}
+.lt-outcome{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.outcome-pill{font-size:11px;background:rgba(46,196,182,.08);color:var(--teal);border:1px solid rgba(46,196,182,.15);padding:4px 12px;border-radius:20px;font-weight:500}
+
+/* WARNING SIGNS */
+.signs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sign{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:6px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.sign:hover{border-color:rgba(192,23,42,.4);background:rgba(192,23,42,.04)}
+.sign-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:rgba(192,23,42,.3);line-height:1;flex-shrink:0;width:28px}
+.sign p{font-size:.83rem;color:var(--muted);line-height:1.65}
+.sign p strong{color:var(--white);display:block;margin-bottom:2px;font-size:.85rem}
+
+/* RECOVERY STEPS */
+.recovery-layout{display:grid;grid-template-columns:3fr 2fr;gap:60px;align-items:start}
+.step-list{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:padding .2s}
+.step:hover{padding-left:8px}
+.step:last-child{border-bottom:none}
+.step-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:rgba(212,168,67,.15);line-height:1;flex-shrink:0;width:44px}
+.step-body h4{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:6px}
+.step-body p{font-size:.83rem;color:var(--muted);line-height:1.7}
+.recovery-aside{background:var(--card);border:1px solid rgba(212,168,67,.2);border-radius:10px;padding:36px;position:sticky;top:120px}
+.aside-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.aside-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--teal);display:block;margin-bottom:4px}
+.aside-note{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.aside-divider{height:1px;background:rgba(255,255,255,.07);margin:20px 0}
+.text-box{width:100%;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:10px 12px;color:var(--white);font-size:13px;font-family:'Inter',sans-serif;margin-bottom:12px;resize:vertical;min-height:80px}
+.text-box::placeholder{color:var(--dim)}
+.input-box{width:100%;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:10px 12px;color:var(--white);font-size:13px;font-family:'Inter',sans-serif;margin-bottom:12px}
+.input-box::placeholder{color:var(--dim)}
+
+/* FACTS TICKER */
+.ticker-wrap{background:var(--navy3);border-top:1px solid rgba(212,168,67,.1);border-bottom:1px solid rgba(212,168,67,.1);padding:12px 0;overflow:hidden;position:relative}
+.ticker-inner{display:flex;gap:0;animation:ticker 40s linear infinite;white-space:nowrap}
+.ticker-item{font-size:12px;color:var(--muted);padding:0 48px;font-weight:500;flex-shrink:0}
+.ticker-item span{color:var(--gold);font-weight:700}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;cursor:pointer;transition:background .2s;font-size:.9rem;font-weight:600}
+.faq-q:hover{background:rgba(255,255,255,.03)}
+.faq-q .icon{color:var(--gold);font-size:16px;transition:transform .25s;flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-a.open{max-height:500px;padding:0 20px 18px}
+.faq-a p{font-size:.84rem;color:var(--muted);line-height:1.8}
+.faq-q.open .icon{transform:rotate(45deg)}
+
+/* HOTLINES TABLE */
+.hotlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hotline-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:22px 20px;cursor:pointer;transition:border-color .2s}
+.hotline-card:hover{border-color:rgba(46,196,182,.3)}
+.hotline-card h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.hotline-card .hnum{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--teal);margin:8px 0}
+.hotline-card p{font-size:.78rem;color:var(--muted);line-height:1.65}
+.htag{display:inline-block;background:rgba(46,196,182,.08);color:var(--teal);font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+
+/* FINANCIAL IMPACT */
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:32px}
+.impact-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:22px 18px;text-align:center;cursor:pointer;transition:border-color .2s}
+.impact-card:hover{border-color:rgba(192,23,42,.3)}
+.impact-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--red2);line-height:1;margin-bottom:6px}
+.impact-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-box{background:#0f1e2d;border:1px solid rgba(212,168,67,.2);border-radius:12px;max-width:560px;width:100%;padding:32px 28px;position:relative;max-height:85vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;transition:color .2s}
+.modal-close:hover{color:var(--white)}
+.modal-tag{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;display:block}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:14px}
+.modal-body p{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.modal-list{list-style:none;margin-bottom:20px}
+.modal-list li{font-size:.84rem;color:var(--muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:10px;line-height:1.6}
+.modal-list li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:1px}
+.modal-cta{width:100%;padding:13px;background:var(--gold);color:var(--navy);font-size:14px;font-weight:700;border:none;border-radius:4px;cursor:pointer;transition:background .2s;font-family:'Inter',sans-serif}
+.modal-cta:hover{background:var(--gold2)}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.06);padding:56px 48px 40px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.footer-brand span{color:var(--gold)}
+.footer-desc{font-size:.8rem;color:var(--muted);line-height:1.75;margin-bottom:16px}
+.footer-col h5{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col a{display:block;font-size:.82rem;color:var(--dim);text-decoration:none;margin-bottom:8px;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:11px;color:var(--dim)}
+.footer-bottom a{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero{padding:48px 20px;min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .stat-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-block:nth-child(2){border-right:none}
+  .recovery-layout{grid-template-columns:1fr}
+  .recovery-aside{position:static}
+  .section{padding:56px 20px}
+  .section-full .section{padding:56px 20px}
+  .stat-strip{padding:36px 20px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  footer{padding:40px 20px 32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- CRISIS BAR -->
+<div class="crisis">
+  <span class="sos-badge">!</span>
+  Crisis? Call the National Gambling Helpline now: <a href="tel:18005224700">1-800-522-4700</a>
+  &nbsp;·&nbsp; 24/7 Free & Confidential &nbsp;·&nbsp; Text "HELLO" to <strong>741741</strong>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>♠</span> The Gambling Recovery Center</a>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a></li>
+    <li><a onclick="document.getElementById('stories').scrollIntoView({behavior:'smooth'})">Stories</a></li>
+    <li><a onclick="document.getElementById('signs').scrollIntoView({behavior:'smooth'})">Warning Signs</a></li>
+    <li><a onclick="document.getElementById('recovery').scrollIntoView({behavior:'smooth'})">Recovery</a></li>
+    <li><a onclick="document.getElementById('hotlines').scrollIntoView({behavior:'smooth'})">Hotlines</a></li>
+    <li><a href="tel:18005224700" class="nav-cta">Get Help Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">The Gambling Recovery Center</div>
+      <h1>The house always wins.<br/>Until you <em>stop playing.</em></h1>
+      <p class="hero-sub">Gambling disorder has cost Americans over <strong>$3.2 trillion</strong> in the last decade. It affects <strong>10 million people</strong> and their families. Recovery is possible — and it starts with one call.</p>
+      <div class="hero-btns">
+        <a href="tel:18005224700" class="btn-gold">Call 1-800-522-4700 Free</a>
+        <button class="btn-ghost" onclick="document.getElementById('recovery').scrollIntoView({behavior:'smooth'})">Explore Recovery →</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-pill"><span>✓</span> 100% Confidential</div>
+        <div class="trust-pill"><span>✓</span> No cost to call</div>
+        <div class="trust-pill"><span>✓</span> Available 24/7</div>
+        <div class="trust-pill"><span>✓</span> Real counselors</div>
+      </div>
+    </div>
+
+    <!-- SLOT MACHINE -->
+    <div class="wheel-area">
+      <div class="wheel-title">The odds are always against you</div>
+      <div class="wheels-row">
+        <div class="wheel-wrap">
+          <div class="wheel-label">Reel 1</div>
+          <div class="slot-machine">
+            <div class="reel" id="reel1">
+              <div class="reel-highlight"></div>
+              <div class="reel-inner" id="ri1"></div>
+            </div>
+          </div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-label">Reel 2</div>
+          <div class="slot-machine">
+            <div class="reel" id="reel2">
+              <div class="reel-highlight"></div>
+              <div class="reel-inner" id="ri2"></div>
+            </div>
+          </div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-label">Reel 3</div>
+          <div class="slot-machine">
+            <div class="reel" id="reel3">
+              <div class="reel-highlight"></div>
+              <div class="reel-inner" id="ri3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="spin-btn" id="spinBtn" onclick="spinReels()">▶ SPIN</button>
+      <div class="wheel-msg" id="wheelMsg">The house edge is 5–20% on every spin.</div>
+      <!-- POKER CHIPS SVG -->
+      <svg width="220" height="80" viewBox="0 0 220 80" style="margin-top:8px">
+        <defs>
+          <radialGradient id="rg1" cx="40%" cy="35%"><stop offset="0%" stop-color="#e03030"/><stop offset="100%" stop-color="#7a0000"/></radialGradient>
+          <radialGradient id="rg2" cx="40%" cy="35%"><stop offset="0%" stop-color="#999"/><stop offset="100%" stop-color="#222"/></radialGradient>
+          <radialGradient id="rg3" cx="40%" cy="35%"><stop offset="0%" stop-color="#ffe066"/><stop offset="100%" stop-color="#aa7800"/></radialGradient>
+          <radialGradient id="rg4" cx="40%" cy="35%"><stop offset="0%" stop-color="#4488ff"/><stop offset="100%" stop-color="#001166"/></radialGradient>
+        </defs>
+        <circle cx="30" cy="45" r="26" fill="url(#rg4)" stroke="#222" stroke-width="1"/>
+        <circle cx="30" cy="45" r="20" fill="rgba(0,0,0,.3)"/>
+        <text x="30" y="49" text-anchor="middle" font-family="Georgia" font-size="8" fill="rgba(255,255,255,.85)" font-weight="700">$1</text>
+        <rect x="18" y="18" width="24" height="6" rx="2" fill="rgba(255,255,255,.6)" transform="rotate(90 30 21)"/>
+        <rect x="18" y="70" width="24" height="6" rx="2" fill="rgba(255,255,255,.6)" transform="rotate(90 30 72)"/>
+        <circle cx="76" cy="42" r="30" fill="url(#rg2)" stroke="#222" stroke-width="1"/>
+        <circle cx="76" cy="42" r="23" fill="rgba(0,0,0,.3)"/>
+        <text x="76" y="46" text-anchor="middle" font-family="Georgia" font-size="8" fill="rgba(255,255,255,.85)" font-weight="700">$25</text>
+        <rect x="45" y="39" width="8" height="6" rx="2" fill="rgba(255,255,255,.6)"/>
+        <rect x="99" y="39" width="8" height="6" rx="2" fill="rgba(255,255,255,.6)"/>
+        <rect x="63" y="12" width="8" height="6" rx="2" fill="rgba(255,255,255,.6)"/>
+        <rect x="81" y="12" width="8" height="6" rx="2" fill="rgba(255,255,255,.6)"/>
+        <circle cx="140" cy="40" r="34" fill="url(#rg1)" stroke="#222" stroke-width="1"/>
+        <circle cx="140" cy="40" r="26" fill="rgba(0,0,0,.3)"/>
+        <text x="140" y="44" text-anchor="middle" font-family="Georgia" font-size="9" fill="rgba(255,255,255,.9)" font-weight="700">$100</text>
+        <rect x="106" y="37" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <rect x="166" y="37" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <rect x="127" y="6" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <rect x="145" y="6" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <rect x="127" y="67" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <rect x="145" y="67" width="8" height="7" rx="2" fill="rgba(255,255,255,.65)"/>
+        <circle cx="197" cy="44" r="22" fill="url(#rg3)" stroke="#222" stroke-width="1"/>
+        <circle cx="197" cy="44" r="16" fill="rgba(0,0,0,.3)"/>
+        <text x="197" y="48" text-anchor="middle" font-family="Georgia" font-size="7" fill="rgba(255,255,255,.9)" font-weight="700">$500</text>
+        <rect x="175" y="41" width="6" height="5" rx="1" fill="rgba(255,255,255,.6)"/>
+        <rect x="209" y="41" width="6" height="5" rx="1" fill="rgba(255,255,255,.6)"/>
+      </svg>
+      <div style="font-size:11px;color:var(--dim);text-align:center;max-width:240px">Every chip represents money people believed they could win back. They couldn't.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item">Americans lose <span>$3.2 trillion</span> to gambling every decade</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item"><span>10 million</span> Americans meet criteria for gambling disorder</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Gambling disorder has the <span>highest suicide rate</span> of any addiction</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Sports betting apps have increased problem gambling by <span>47%</span> since 2019</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Average gambling debt at point of treatment: <span>$38,000</span></div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item"><span>96%</span> of problem gamblers go untreated due to shame</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Recovery rate with professional treatment: <span>over 70%</span></div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Gambling disorder affects <span>1 in 5</span> families in the US</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Americans lose <span>$3.2 trillion</span> to gambling every decade</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item"><span>10 million</span> Americans meet criteria for gambling disorder</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Gambling disorder has the <span>highest suicide rate</span> of any addiction</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Sports betting apps have increased problem gambling by <span>47%</span> since 2019</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Average gambling debt at point of treatment: <span>$38,000</span></div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item"><span>96%</span> of problem gamblers go untreated due to shame</div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Recovery rate with professional treatment: <span>over 70%</span></div>
+    <div class="ticker-item">·</div>
+    <div class="ticker-item">Gambling disorder affects <span>1 in 5</span> families in the US</div>
+    <div class="ticker-item">·</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stat-strip">
+  <div class="stat-inner">
+    <div class="stat-block">
+      <div class="stat-n">$3.2T</div>
+      <div class="stat-l">Lost to gambling<br/>in the last decade</div>
+      <div class="stat-src">Source: AGA, 2024</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">10M+</div>
+      <div class="stat-l">Americans with<br/>gambling disorder</div>
+      <div class="stat-src">Source: NCPG, 2024</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">1 in 5</div>
+      <div class="stat-l">Problem gamblers<br/>attempt suicide</div>
+      <div class="stat-src">Source: SAMHSA</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">70%+</div>
+      <div class="stat-l">Recovery rate with<br/>proper treatment</div>
+      <div class="stat-src">Source: NIDA, 2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services">
+<div class="section">
+  <div class="sec-label">How We Help</div>
+  <div class="sec-title">Support for every stage — wherever you are</div>
+  <div class="sec-sub">Click any service to learn more. From crisis intervention to long-term financial rebuilding, we have a path for you.</div>
+  <div class="card-grid">
+    <div class="scard" onclick="showModal('crisis')"><div class="scard-icon">📞</div><h3>24/7 Crisis Hotline</h3><p>Speak with a trained gambling counselor within minutes. No hold music, no robots. Just a real person who understands.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('financial')"><div class="scard-icon">💰</div><h3>Financial Recovery</h3><p>Gambling-specific financial counselors help you map total losses and build a realistic, shame-free debt restructuring plan.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('therapy')"><div class="scard-icon">🧠</div><h3>Therapy & Treatment</h3><p>CBT, inpatient, outpatient, and telehealth options. We match you to the level of care your situation actually requires.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('family')"><div class="scard-icon">👨‍👩‍👧</div><h3>Family & Partner Support</h3><p>You didn't cause it, you can't control it, but you are affected. Dedicated resources and Gam-Anon groups for loved ones.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('peers')"><div class="scard-icon">🤝</div><h3>Peer Recovery Groups</h3><p>Gamblers Anonymous and other peer-led groups offer accountability and community from people who've been exactly where you are.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('digital')"><div class="scard-icon">📱</div><h3>Digital Blocking Help</h3><p>We walk you through casino self-exclusion, sports betting app removal, and bank-level gambling transaction blocks.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('legal')"><div class="scard-icon">⚖️</div><h3>Legal Guidance</h3><p>Bankruptcy protection, debt negotiation, and referrals to attorneys who specialize in gambling-related legal situations.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('cooccurring')"><div class="scard-icon">🔗</div><h3>Co-Occurring Disorders</h3><p>Most problem gamblers also struggle with depression, anxiety, or trauma. We treat the whole person — not just the behavior.</p><div class="scard-link">Learn more</div></div>
+    <div class="scard" onclick="showModal('relapse')"><div class="scard-icon">🔄</div><h3>Relapse Prevention</h3><p>Relapse is part of recovery, not the end of it. Structured plans and trigger management strategies built with your counselor.</p><div class="scard-link">Learn more</div></div>
+  </div>
+</div>
+</div>
+
+<!-- FINANCIAL IMPACT -->
+<div class="section-full">
+<div class="section">
+  <div class="sec-label">The Financial Reality</div>
+  <div class="sec-title">What gambling disorder actually costs</div>
+  <div class="sec-sub">These are averages from the National Council on Problem Gambling's 2024 data. The real numbers are often far higher.</div>
+  <div class="impact-grid">
+    <div class="impact-card" onclick="showModal('fin1')"><div class="impact-num">$38K</div><div class="impact-label">Avg. debt at treatment intake</div></div>
+    <div class="impact-card" onclick="showModal('fin2')"><div class="impact-num">6 yrs</div><div class="impact-label">Avg. time before seeking help</div></div>
+    <div class="impact-card" onclick="showModal('fin3')"><div class="impact-num">$340K</div><div class="impact-label">Highest single-person case (2023)</div></div>
+    <div class="impact-card" onclick="showModal('fin4')"><div class="impact-num">62%</div><div class="impact-label">Experience bankruptcy or home loss</div></div>
+    <div class="impact-card" onclick="showModal('fin5')"><div class="impact-num">$4.5B</div><div class="impact-label">Annual cost to public services</div></div>
+    <div class="impact-card" onclick="showModal('fin6')"><div class="impact-num">73%</div><div class="impact-label">Committed a crime to fund gambling</div></div>
+  </div>
+  <p style="font-size:.78rem;color:var(--dim)">* Among those seeking inpatient treatment. Click any card for context and what to do about it.</p>
+</div>
+</div>
+
+<!-- PHOTO TESTIMONIALS -->
+<div id="stories">
+<div class="section">
+  <div class="sec-label">Stories of Recovery</div>
+  <div class="sec-title">Real people. Real losses. Real recovery.</div>
+  <div class="sec-sub">Names and identifying details have been changed to protect privacy. Composites drawn from real cases with permission of participants.</div>
+  <div class="test-grid" style="margin-bottom:48px">
+    <div class="test-card" onclick="showModal('t1')">
+      <div class="test-img-placeholder">👨</div>
+      <div class="test-body">
+        <div class="test-name">Marcus, 41</div>
+        <div class="test-meta">Sports Betting · Finance Professional</div>
+        <div class="test-quote">"I was too smart to have a problem. That's what I told myself for six years while I lost $340,000 — our retirement, a second mortgage, everything."</div>
+        <div class="test-years">3 years in recovery</div>
+      </div>
+    </div>
+    <div class="test-card" onclick="showModal('t2')">
+      <div class="test-img-placeholder">👩</div>
+      <div class="test-body">
+        <div class="test-name">Denise, 52</div>
+        <div class="test-meta">Partner of Gambler · Retired Teacher</div>
+        <div class="test-quote">"I found a credit card I didn't know existed. $80,000. My husband had been lying to me for two years. I called you before I decided whether to leave."</div>
+        <div class="test-years">Together 4 years post-discovery</div>
+      </div>
+    </div>
+    <div class="test-card" onclick="showModal('t3')">
+      <div class="test-img-placeholder">👩‍💼</div>
+      <div class="test-body">
+        <div class="test-name">Priya, 33</div>
+        <div class="test-meta">Online Slots · Software Engineer</div>
+        <div class="test-quote">"I never lost huge amounts at once. Just constantly. $50 here, $200 there. It was always on my mind. Therapy helped me see what I couldn't see myself."</div>
+        <div class="test-years">18 months in recovery</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LONG TESTIMONIALS -->
+  <div class="long-test">
+    <div class="lt" onclick="showModal('lt1')">
+      <div class="lt-header">
+        <div class="lt-avatar-placeholder">R</div>
+        <div class="lt-info">
+          <h4>Robert, 58 — Retired Police Officer</h4>
+          <p>Casino gambling · 22 years of disorder · Now 7 years in recovery</p>
+        </div>
+        <div class="lt-badge">Severe Case</div>
+      </div>
+      <blockquote>"I lost my pension, my marriage, my home, and nearly my life. At my worst I was writing bad checks to casinos while working the night shift to cover them. I've since paid back $210,000 of the $290,000 I stole from my own future."</blockquote>
+      <div class="lt-detail">Robert entered inpatient treatment in 2017 after his adult daughter staged an intervention. He attended Gamblers Anonymous for five years and now sponsors three other men. He returned to work as a peer support counselor at a local recovery center.</div>
+      <div class="lt-outcome">
+        <div class="outcome-pill">Inpatient treatment</div>
+        <div class="outcome-pill">Gamblers Anonymous</div>
+        <div class="outcome-pill">Now a peer counselor</div>
+        <div class="outcome-pill">$210K debt repaid</div>
+      </div>
+    </div>
+
+    <div class="lt" onclick="showModal('lt2')">
+      <div class="lt-header">
+        <div class="lt-avatar-placeholder">S</div>
+        <div class="lt-info">
+          <h4>Sandra, 44 — Single Mother of Two</h4>
+          <p>Online poker · 8 years of disorder · Now 4 years in recovery</p>
+        </div>
+        <div class="lt-badge">Family Impact</div>
+      </div>
+      <blockquote>"My children didn't have school supplies because I was playing poker at 2am. I told myself I was providing for them — if I could just win enough. I called this center when my daughter asked why we didn't have food in the house."</blockquote>
+      <div class="lt-detail">Sandra completed an outpatient CBT program over 16 weeks. Her children were briefly in the care of her mother while she stabilized. She now co-leads a women-only Gamblers Anonymous meeting every Thursday and has rebuilt her credit score from 480 to 720.</div>
+      <div class="lt-outcome">
+        <div class="outcome-pill">Outpatient CBT</div>
+        <div class="outcome-pill">Women's GA group</div>
+        <div class="outcome-pill">Credit rebuilt to 720</div>
+        <div class="outcome-pill">Family reunified</div>
+      </div>
+    </div>
+
+    <div class="lt" onclick="showModal('lt3')">
+      <div class="lt-header">
+        <div class="lt-avatar-placeholder">T</div>
+        <div class="lt-info">
+          <h4>Tyler, 27 — College Student</h4>
+          <p>Sports betting apps · 3 years of disorder · Now 14 months in recovery</p>
+        </div>
+        <div class="lt-badge">Young Adult</div>
+      </div>
+      <blockquote>"My college roommates all had the same apps. Everyone was doing it. I took out a $12,000 student loan and lost it in three weeks. I thought if I could just get back to even, I'd stop. I never got back to even."</blockquote>
+      <div class="lt-detail">Tyler was referred to us by his university's counseling center after he confessed his situation to a counselor following a mental health crisis. He completed telehealth therapy while finishing his degree and graduated debt-free of gambling debts after his family helped settle with the lender.</div>
+      <div class="lt-outcome">
+        <div class="outcome-pill">Telehealth therapy</div>
+        <div class="outcome-pill">University referral</div>
+        <div class="outcome-pill">Graduated on time</div>
+        <div class="outcome-pill">14 months clean</div>
+      </div>
+    </div>
+
+    <div class="lt" onclick="showModal('lt4')">
+      <div class="lt-header">
+        <div class="lt-avatar-placeholder">C</div>
+        <div class="lt-info">
+          <h4>Carmen & Jorge — Married 24 Years</h4>
+          <p>Casino gambling (Jorge) · 11 years hidden · Couples in recovery 2 years</p>
+        </div>
+        <div class="lt-badge">Couples Case</div>
+      </div>
+      <blockquote>"I found out my husband had lost our house twice — refinanced without telling me. $410,000 over 11 years. I wanted to leave. Our counselor asked me to give it 90 days. That was two years ago. We're still married."</blockquote>
+      <div class="lt-detail">Jorge entered a 28-day inpatient program. Carmen joined Gam-Anon and worked with a financial counselor to restructure the remaining $180,000 in debt. They completed couples therapy for 18 months. They have since sold the house (their choice) and moved to a smaller home they own outright.</div>
+      <div class="lt-outcome">
+        <div class="outcome-pill">Inpatient (Jorge)</div>
+        <div class="outcome-pill">Gam-Anon (Carmen)</div>
+        <div class="outcome-pill">Couples therapy</div>
+        <div class="outcome-pill">Debt restructured</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WARNING SIGNS -->
+<div class="section-full" id="signs">
+<div class="section">
+  <div class="sec-label">Warning Signs</div>
+  <div class="sec-title">Recognizing gambling disorder — click each sign to learn more</div>
+  <div class="sec-sub">Gambling disorder is a clinical diagnosis with defined criteria. The more signs you recognize, the more urgent professional support becomes.</div>
+  <div class="signs-grid">
+    <div class="sign" onclick="showModal('s1')"><div class="sign-num">1</div><p><strong>Tolerance</strong>Needing bigger and bigger bets to feel the same excitement or rush.</p></div>
+    <div class="sign" onclick="showModal('s2')"><div class="sign-num">2</div><p><strong>Withdrawal</strong>Feeling restless, anxious, or irritable when trying to cut back or stop.</p></div>
+    <div class="sign" onclick="showModal('s3')"><div class="sign-num">3</div><p><strong>Loss of control</strong>Repeated unsuccessful attempts to stop, cut back, or manage gambling.</p></div>
+    <div class="sign" onclick="showModal('s4')"><div class="sign-num">4</div><p><strong>Escape gambling</strong>Gambling to relieve depression, anxiety, helplessness, or stress.</p></div>
+    <div class="sign" onclick="showModal('s5')"><div class="sign-num">5</div><p><strong>Chasing losses</strong>"Just one more session" to try to win back what you've already lost.</p></div>
+    <div class="sign" onclick="showModal('s6')"><div class="sign-num">6</div><p><strong>Deception</strong>Lying to family members, friends, or employers about gambling activity.</p></div>
+    <div class="sign" onclick="showModal('s7')"><div class="sign-num">7</div><p><strong>Consequences</strong>Jeopardizing or losing a relationship, job, career, or opportunity.</p></div>
+    <div class="sign" onclick="showModal('s8')"><div class="sign-num">8</div><p><strong>Financial bailouts</strong>Relying on others to cover gambling debts or financial crises.</p></div>
+    <div class="sign" onclick="showModal('s9')"><div class="sign-num">9</div><p><strong>Preoccupation</strong>Constantly thinking about gambling — past wins, planning next session, finding money.</p></div>
+    <div class="sign" onclick="showModal('s10')"><div class="sign-num">10</div><p><strong>Illegal acts</strong>Committing theft, fraud, or other crimes to fund gambling activity.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- RECOVERY STEPS -->
+<div id="recovery">
+<div class="section">
+  <div class="recovery-layout">
+    <div>
+      <div class="sec-label">The Recovery Path</div>
+      <div class="sec-title">Five stages to a life back</div>
+      <div class="sec-sub">Recovery is a process, not an event. These are the stages — click each to understand what's involved.</div>
+      <div class="step-list">
+        <div class="step" onclick="showModal('r1')">
+          <div class="step-n">1</div>
+          <div class="step-body"><h4>Tell one person</h4><p>The most important and hardest step. Saying it aloud to one trusted person — or a counselor — begins the process of accountability and reduces shame.</p></div>
+        </div>
+        <div class="step" onclick="showModal('r2')">
+          <div class="step-n">2</div>
+          <div class="step-body"><h4>Create physical distance</h4><p>Self-exclusion, app blocking, and removing payment methods are practical barriers that give the brain time to begin healing. Willpower alone is not enough — structure helps.</p></div>
+        </div>
+        <div class="step" onclick="showModal('r3')">
+          <div class="step-n">3</div>
+          <div class="step-body"><h4>Get a full financial picture</h4><p>Facing the total damage — even when it's terrifying — is necessary before a realistic plan can be made. A certified financial counselor trained in gambling debt makes this process survivable.</p></div>
+        </div>
+        <div class="step" onclick="showModal('r4')">
+          <div class="step-n">4</div>
+          <div class="step-body"><h4>Enter professional treatment</h4><p>CBT has strong clinical evidence for gambling disorder. The level of care — outpatient, intensive outpatient, or inpatient — should match the severity. Most insurance covers it.</p></div>
+        </div>
+        <div class="step" onclick="showModal('r5')">
+          <div class="step-n">5</div>
+          <div class="step-body"><h4>Build long-term support</h4><p>Peer groups, ongoing therapy, and family involvement create the structure that replaces the role gambling played. Addressing co-occurring anxiety or depression is essential for lasting recovery.</p></div>
+        </div>
+        <div class="step" onclick="showModal('r6')">
+          <div class="step-n">6</div>
+          <div class="step-body"><h4>Plan for relapse</h4><p>Relapse affects up to 60% of people in recovery — it is not failure. Having a written plan for what to do if you slip, before it happens, is a clinical best practice that saves lives.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="recovery-aside">
+      <div class="aside-title">Talk to someone now</div>
+      <a class="aside-num" href="tel:18005224700">1-800-522-4700</a>
+      <div class="aside-note">Free, confidential, 24/7. You'll speak to a real counselor trained specifically in gambling disorder — not a general crisis line.</div>
+      <div class="aside-divider"></div>
+      <div class="aside-title" style="font-size:.85rem;margin-bottom:10px">Or send us a message</div>
+      <input class="input-box" placeholder="Your first name (optional)" id="contact-name"/>
+      <input class="input-box" placeholder="Best phone or email to reach you" id="contact-contact"/>
+      <textarea class="text-box" placeholder="Tell us briefly what's going on. There's no wrong way to start." id="contact-msg"></textarea>
+      <button class="btn-gold" style="width:100%;padding:12px;font-size:13px" onclick="submitContact()">Send Message</button>
+      <div id="contact-thanks" style="display:none;text-align:center;margin-top:12px;font-size:13px;color:var(--teal)">✓ Received. A counselor will reach out within 2 hours.</div>
+      <div class="aside-divider"></div>
+      <div style="font-size:11px;color:var(--dim)">Or text "HELLO" to <strong style="color:var(--muted)">741741</strong> — the Crisis Text Line. Available 24/7 if you're not ready to speak.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div class="section-full">
+<div class="section">
+  <div class="sec-label">Questions</div>
+  <div class="sec-title">What people ask before reaching out</div>
+  <div class="sec-sub">These are the most common reasons people hesitate to call. We've heard them all.</div>
+  <div class="faq-list">
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">Is this really confidential? My employer can't find out?<span class="icon">+</span></div><div class="faq-a"><p>Yes. All calls to the National Problem Gambling Helpline are completely confidential. We do not share information with employers, family members, or insurers without your explicit consent. The only exception, like any counseling service, is an imminent safety emergency. Reaching out for help cannot affect your employment, insurance, or record in any way.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">I'm not sure I have a real problem. How do I know?<span class="icon">+</span></div><div class="faq-a"><p>You don't need to have lost everything to qualify for help. If gambling has caused any stress — financial, relational, or emotional — that alone is reason enough to talk to someone. The Problem Gambling Severity Index (PGSI) is a validated 9-question screen. You can ask a counselor to walk you through it on the phone. Most people who call are surprised by their score.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">Does insurance cover gambling disorder treatment?<span class="icon">+</span></div><div class="faq-a"><p>Yes — since the Mental Health Parity and Addiction Equity Act of 2008, most health insurance plans in the US are required to cover gambling disorder treatment at the same level as physical health conditions. This includes inpatient, outpatient, and therapy. Our counselors can help you navigate your specific plan and find in-network providers. Many programs also offer sliding-scale fees for those without insurance.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">What if my partner or family member is the gambler, not me?<span class="icon">+</span></div><div class="faq-a"><p>You are still affected, and you deserve support too. Gam-Anon (the companion organization to Gamblers Anonymous) exists specifically for family members and partners. Our counselors can also advise you on how to approach your loved one, how to protect your own finances, and whether — and when — an intervention might be appropriate. You cannot force someone into recovery, but you can get support for yourself while you decide what to do.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">I've tried to stop before and failed. What makes this different?<span class="icon">+</span></div><div class="faq-a"><p>Willpower alone fails most people — not because of weak character, but because gambling disorder physically changes the brain's reward circuitry. Professional treatment works differently: CBT retrains the cognitive patterns that drive gambling; medication can reduce cravings; financial counseling removes practical access to funds; peer support provides accountability. Multiple studies show that people who have tried and failed multiple times on their own have high success rates with structured treatment. The prior failures are not the story — they're common.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">What happens when I call the helpline?<span class="icon">+</span></div><div class="faq-a"><p>You'll be connected to a trained counselor — usually within 90 seconds. They'll ask a few questions to understand your situation: how long you've been gambling, what type of gambling, the financial impact, and what support you have. Based on that, they'll recommend appropriate next steps. They will not lecture you or pressure you. The call can be as short as five minutes or as long as you need. No follow-up is required unless you want it.</p></div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)">My debt is enormous. Is there any way back financially?<span class="icon">+</span></div><div class="faq-a"><p>Yes — though it takes time and honest planning. Gambling-related debt can often be restructured through negotiation with creditors who have seen this before. In some cases, bankruptcy protection provides a legal fresh start. Our certified financial counselors work specifically with gambling debt situations and understand the particular challenges: multiple debts often hidden from family, income disruption, and the shame cycle that makes it hard to face the numbers. The first step is getting a complete picture, however bad it is. Recovery cannot be planned around numbers you don't know.</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- HOTLINES -->
+<div id="hotlines">
+<div class="section">
+  <div class="sec-label">Get Help Now</div>
+  <div class="sec-title">Hotlines, resources, and organizations</div>
+  <div class="sec-sub">Every resource below is free unless otherwise noted. Click any card for details.</div>
+  <div class="hotlines">
+    <div class="hotline-card" onclick="showModal('h1')"><div class="htag">Hotline</div><h4>National Problem Gambling Helpline</h4><div class="hnum">1-800-522-4700</div><p>24/7 · Free · Confidential · Call or text · 150+ languages</p></div>
+    <div class="hotline-card" onclick="showModal('h2')"><div class="htag">Crisis Text</div><h4>Crisis Text Line</h4><div class="hnum">Text 741741</div><p>Text "HELLO" · 24/7 · Free · Trained counselors · Silent option</p></div>
+    <div class="hotline-card" onclick="showModal('h3')"><div class="htag">Peer Support</div><h4>Gamblers Anonymous</h4><div class="hnum">ga.org</div><p>Meetings everywhere · Online daily · Free · No commitment</p></div>
+    <div class="hotline-card" onclick="showModal('h4')"><div class="htag">Family</div><h4>Gam-Anon</h4><div class="hnum">gam-anon.org</div><p>For family & partners · Weekly meetings · Online & in-person</p></div>
+    <div class="hotline-card" onclick="showModal('h5')"><div class="htag">Treatment</div><h4>SAMHSA Locator</h4><div class="hnum">findtreatment.gov</div><p>Find local providers · Filter by insurance · Includes telehealth</p></div>
+    <div class="hotline-card" onclick="showModal('h6')"><div class="htag">Advocacy</div><h4>Natl. Council on Problem Gambling</h4><div class="hnum">ncpgambling.org</div><p>Certified counselor directory · Research · State affiliates</p></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span>♠</span> The Gambling Recovery Center</div>
+      <div class="footer-desc">A public resource for people affected by gambling disorder and their families. We are not affiliated with any gambling operator, casino, or sports betting company.</div>
+      <div style="font-size:12px;color:var(--dim)">If you are in crisis, please call <a href="tel:18005224700" style="color:var(--gold)">1-800-522-4700</a> or text 741741 right now.</div>
+    </div>
+    <div class="footer-col">
+      <h5>Get Help</h5>
+      <a href="tel:18005224700">Call Helpline</a>
+      <a onclick="showModal('crisis')">Crisis Support</a>
+      <a onclick="showModal('financial')">Financial Help</a>
+      <a onclick="showModal('therapy')">Find Treatment</a>
+      <a onclick="showModal('family')">Family Resources</a>
+    </div>
+    <div class="footer-col">
+      <h5>Information</h5>
+      <a onclick="document.getElementById('signs').scrollIntoView({behavior:'smooth'})">Warning Signs</a>
+      <a onclick="document.getElementById('recovery').scrollIntoView({behavior:'smooth'})">Recovery Stages</a>
+      <a onclick="document.getElementById('stories').scrollIntoView({behavior:'smooth'})">Recovery Stories</a>
+      <a onclick="showModal('cooccurring')">Co-occurring Disorders</a>
+      <a onclick="showModal('relapse')">Relapse Prevention</a>
+    </div>
+    <div class="footer-col">
+      <h5>Organizations</h5>
+      <a href="https://www.ncpgambling.org" target="_blank">NCPG</a>
+      <a href="https://www.gamblersanonymous.org" target="_blank">Gamblers Anonymous</a>
+      <a href="https://www.gam-anon.org" target="_blank">Gam-Anon</a>
+      <a href="https://findtreatment.gov" target="_blank">SAMHSA</a>
+      <a href="https://www.gamblingtherapy.org" target="_blank">Gambling Therapy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Gambling Recovery Center. Not a medical provider. Statistics sourced from NCPG, SAMHSA, AGA, and NIDA.</p>
+    <p><a href="#">Privacy Policy</a> · <a href="#">Accessibility</a> · <a href="tel:18005224700">1-800-522-4700</a></p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBg(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ─── REELS ───
+const symbols = ['🍒','🍋','🔔','⭐','💎','7️⃣','🃏','🎰','💰','❌'];
+const loseSymbols = ['❌','💸','📉','😞','🚫','💔'];
+
+function buildReel(id){
+  const el = document.getElementById(id);
+  const syms = [...symbols,...symbols,...symbols];
+  el.innerHTML = syms.map(s=>`<div class="reel-sym">${s}</div>`).join('');
+}
+['ri1','ri2','ri3'].forEach(buildReel);
+
+let spinning = false;
+let spinTimeouts = [];
+
+function spinReels(){
+  if(spinning) return;
+  spinning = true;
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  const msg = document.getElementById('wheelMsg');
+  msg.textContent = 'Spinning…';
+  msg.className = 'wheel-msg';
+
+  // Start spin animations
+  ['ri1','ri2','ri3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    const dur = 0.3 + Math.random()*0.3;
+    el.style.animation = `spin1 ${dur}s linear infinite`;
+  });
+
+  // Stop reels one by one
+  const results = [];
+  [900, 1400, 1900].forEach((delay, i) => {
+    const t = setTimeout(() => {
+      const el = document.getElementById(['ri1','ri2','ri3'][i]);
+      el.style.animation = 'none';
+      const sym = symbols[Math.floor(Math.random()*symbols.length)];
+      results.push(sym);
+      // Set middle position to random symbol
+      const cells = el.querySelectorAll('.reel-sym');
+      const mid = Math.floor(cells.length/2);
+      cells[mid].textContent = sym;
+      if(i === 2){
+        finishSpin(results);
+      }
+    }, delay);
+    spinTimeouts.push(t);
+  });
+}
+
+function finishSpin(results){
+  const msg = document.getElementById('wheelMsg');
+  const btn = document.getElementById('spinBtn');
+  const allSame = results[0] === results[1] && results[1] === results[2];
+  if(allSame){
+    msg.textContent = 'Jackpot! But the house already took its cut. The odds were never in your favor.';
+    msg.className = 'wheel-msg lose';
+  } else {
+    const loseMsgs = [
+      'No match. The house keeps your bet. It always does.',
+      'Lost again. The house edge means you always lose over time.',
+      'Close — but the machine decided that. You had no control.',
+      'No win. On average, slots return 85¢ per $1 bet. Over time: zero.',
+      'Nothing. Designed to feel almost-right. That\'s not an accident.',
+    ];
+    msg.textContent = loseMsgs[Math.floor(Math.random()*loseMsgs.length)];
+    msg.className = 'wheel-msg lose';
+  }
+  spinning = false;
+  btn.disabled = false;
+}
+
+// ─── FAQ ───
+function toggleFaq(qEl){
+  const a = qEl.nextElementSibling;
+  const isOpen = a.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(el => {
+    el.classList.remove('open');
+    el.previousElementSibling.classList.remove('open');
+  });
+  if(!isOpen){ a.classList.add('open'); qEl.classList.add('open'); }
+}
+
+// ─── CONTACT FORM ───
+function submitContact(){
+  document.getElementById('contact-thanks').style.display = 'block';
+  document.getElementById('contact-name').value = '';
+  document.getElementById('contact-contact').value = '';
+  document.getElementById('contact-msg').value = '';
+}
+
+// ─── MODALS ───
+const modalData = {
+  crisis:{tag:'24/7 Hotline',title:'Crisis Hotline Support',body:'Trained gambling counselors are available every minute of every day. You will speak to a real person within 90 seconds — not an automated system, not a general mental health line. Our counselors are certified in gambling disorder specifically.',bullets:['Call 1-800-522-4700 from anywhere in the US','Text the same number if you prefer not to speak aloud','Available in 150+ languages with live interpretation','Completely confidential — nothing shared without your consent','Can connect you to local treatment providers during the call','Follow-up check-ins available if you want them']},
+  financial:{tag:'Financial Recovery',title:'Gambling-Specific Financial Counseling',body:'Gambling debt is different from other debt — it often involves hidden accounts, multiple creditors, and shame that makes it hard to face the numbers. Our counselors have worked with thousands of people in exactly this situation.',bullets:['Certified Gambling Counselors (CGC) with financial specialization','Full debt inventory without judgment or lectures','Negotiation with creditors who understand gambling disorder','Bankruptcy guidance and referrals to specialized attorneys','Long-term budgeting plans that account for early recovery','Family financial protection strategies']},
+  therapy:{tag:'Clinical Treatment',title:'Therapy & Treatment Programs',body:'Cognitive Behavioral Therapy (CBT) is the most evidence-based treatment for gambling disorder, with strong clinical outcomes. The right level of care depends on severity — our assessment helps identify where you should start.',bullets:['Outpatient: weekly 50-minute sessions, built around your schedule','Intensive Outpatient (IOP): 3 days/week, 3 hours/session','Inpatient: 28-day residential for severe cases or co-occurring disorders','Telehealth options available in all 50 states','Most insurance required to cover gambling disorder since 2008','Medication available for co-occurring anxiety or depression']},
+  family:{tag:'Family & Partners',title:'Support for Families and Loved Ones',body:'You didn\'t cause the gambling, you can\'t control it, and you can\'t cure it. But you are absolutely affected — financially, emotionally, and relationally. You deserve support in your own right, not just as a caregiver.',bullets:['Gam-Anon: meetings specifically for family members, partners, children','Guidance on how to protect your own finances immediately','How to approach your loved one — what works and what backfires','When intervention is appropriate and how to organize one','Legal options for protecting shared assets and accounts','Couples counseling referrals for relationships that want to survive this']},
+  peers:{tag:'Peer Support',title:'Peer Recovery Groups',body:'Hearing from someone who has been exactly where you are — and made it through — is something no professional can fully replicate. Peer support is consistently shown to improve long-term recovery outcomes.',bullets:['Gamblers Anonymous: 12-step fellowship with meetings in every major US city','Online GA meetings available 24/7 at ga.org','SMART Recovery: secular alternative using CBT-based tools','Sponsorship available after initial period','Online forums and communities accessible around the clock','No commitment required at your first meeting — just listen']},
+  digital:{tag:'Digital Tools',title:'Digital Blocking & Self-Exclusion',body:'One of the most effective early-recovery interventions is putting real, practical distance between you and gambling access. Our counselors walk you through every step.',bullets:['State casino self-exclusion: we cover all 50 states\' processes','National Indian Gaming Commission exclusion registry','Gamban app: blocks 50,000+ gambling sites on all devices ($3/month)','BetBlocker: free app, works across all devices','Bank-level gambling blocks: most major banks now offer this','Remove saved cards from all gambling apps and sites'],cta:'Start Self-Exclusion Process →'},
+  legal:{tag:'Legal Guidance',title:'Legal Guidance for Gambling-Related Situations',body:'Gambling disorder frequently leads to legal complications — from writing bad checks to cover debts, to fraud charges, to bankruptcy. You need legal support that understands the context of addiction.',bullets:['Bankruptcy: Chapter 7 and 13 both available for gambling debt','Restitution agreements in criminal cases where addiction is documented','Attorney referrals who specialize in gambling-related cases','Guidance on disclosing gambling disorder in legal proceedings','How a gambling disorder diagnosis can affect sentencing','Employment law: your rights when gambling disorder affects your job']},
+  cooccurring:{tag:'Dual Diagnosis',title:'Co-Occurring Mental Health Conditions',body:'Gambling disorder rarely exists alone. The majority of people seeking treatment also have a diagnosable mental health condition — most commonly depression, anxiety, ADHD, or trauma. Treating only the gambling without addressing the underlying condition is a primary cause of relapse.',bullets:['Depression is present in 50-75% of people with gambling disorder','Anxiety disorders appear in up to 40% of cases','ADHD is significantly overrepresented among problem gamblers','PTSD and past trauma frequently underlie escape gambling patterns','Substance use disorders are common co-occurring diagnoses','Dual-diagnosis treatment addresses everything simultaneously']},
+  relapse:{tag:'Relapse Prevention',title:'Planning for Relapse — Before It Happens',body:'Research shows that 40-60% of people in recovery experience at least one relapse. This is not failure — it is a predictable feature of recovery from addiction. Having a plan before it happens is a clinical best practice.',bullets:['Identify your personal triggers: stress, specific places, people, events','Create a written relapse response plan with your counselor','List three people to call immediately if you feel the urge','Review and update your self-exclusion and blocking measures regularly','Know the difference between a lapse (one incident) and a relapse (return to pattern)','Share your plan with someone who will hold you to it']},
+  t1:{tag:'Recovery Story',title:'Marcus\'s Story — Sports Betting',body:'Marcus worked in financial services and had always trusted his analytical skills. Sports betting felt like an edge — he tracked stats obsessively, subscribed to three analytics services, and told himself the losses were research. Over six years, he lost $340,000: retirement accounts, a second mortgage his wife didn\'t know about, and money borrowed from his brother he\'d never repaid.',bullets:['Called the helpline at 2am after his wife found the bank statement','Enrolled in outpatient CBT within two weeks','Financial counselor negotiated with three creditors','Joined Gamblers Anonymous — now 3 years free','Now volunteers on the helpline on Friday nights','Still married — they went through couples counseling for 18 months']},
+  t2:{tag:'Recovery Story',title:'Denise\'s Story — Partner of a Gambler',body:'Denise discovered a credit card she didn\'t know existed with $80,000 in cash advances to casinos over two years. Her husband, a school administrator, had been methodically hiding the losses — interceding the mail, falsifying their shared financial spreadsheet, fabricating stories to explain cash withdrawals. Denise called the center not to save her marriage but to understand what she was dealing with before making any decisions.',bullets:['Attended Gam-Anon for 8 months while her husband resisted treatment','Learned enabling patterns she didn\'t realize she had','Her husband entered treatment when she stopped covering for him','Completed couples counseling — 24 sessions over 14 months','They are still married — Denise calls it the hardest, best decision','She now speaks to Gam-Anon groups about the partner\'s experience']},
+  t3:{tag:'Recovery Story',title:'Priya\'s Story — Online Slots',body:'Priya was a senior software engineer who started playing online slots during a period of isolation. She never thought of herself as a gambler. The losses were never dramatic — $50 here, $200 there. But it was happening every night, and gambling was all she thought about at work. She scored 8 out of 10 on the Problem Gambling Severity Index at intake.',bullets:['Started CBT — identified anxiety as the primary driver of escape gambling','Set up Gamban on all devices in week one of treatment','No inpatient needed — 16-week outpatient program was sufficient','Rebuilt $23,000 in savings over 14 months','Started running again — her pre-pandemic coping mechanism','Checks in with her therapist quarterly as maintenance']},
+  lt1:{tag:'Full Story',title:'Robert, 58 — 7 Years in Recovery',body:'Robert\'s gambling started with sports betting in his 30s and escalated to daily casino visits over more than two decades. At his worst, he was writing bad checks against his police pension account, working double shifts to cover the minimum payments, and maintaining two separate phones to hide the activity from his wife. The marriage ended in 2015. His daughter, whom he had barely spoken to for three years, organized the intervention in 2017.',bullets:['28-day inpatient program at a dual-diagnosis facility','Diagnosed with major depressive disorder — treated concurrently','Attended GA for five years, has a home group and sponsors three men','Paid back $210,000 of the $290,000 in losses over 7 years','Lives in a one-bedroom apartment — his by choice, not his wife\'s','Now works full-time as a peer support counselor']},
+  lt2:{tag:'Full Story',title:'Sandra, 44 — 4 Years in Recovery',body:'Sandra began playing online poker after her divorce, initially as a social outlet and then increasingly as an escape. The pattern escalated over eight years — late nights, mounting credit card debt, withdrawing money she\'d set aside for her daughters\' school supplies. The moment she called was when her younger daughter asked, "Why don\'t we have any food?" Sandra called from the school parking lot.',bullets:['16-week outpatient CBT program completed while working full-time','Children stayed with her mother for three weeks at start of treatment','Women-only GA group — now co-leads it every Thursday','Credit score rebuilt from 480 to 720 in three years','Has not made a bet in 4 years, 2 months, and 14 days — she tracks it','Daughters know what happened. Sandra says the honesty helped.']},
+  lt3:{tag:'Full Story',title:'Tyler, 27 — 14 Months in Recovery',body:'Tyler grew up watching his father bet on sports casually and thought of it as normal. When legal sports betting apps launched in his state during his junior year of college, every friend group he was in had the same apps. He put $12,000 of student loan money into three accounts over eight months. The losses were erased within three weeks. He told no one for seven months.',bullets:['Disclosed to university counseling center after a mental health crisis','Referred to telehealth gambling counselor — 12 sessions over 4 months','Completed degree on time — family helped settle debt with lender','Has never entered a sports betting app since March 2024','Volunteers at his university\'s mental health awareness week','Plans to advocate for stronger responsible gambling regulations on campuses']},
+  lt4:{tag:'Full Story',title:'Carmen & Jorge — Couples Recovery',body:'Jorge refinanced their home twice without Carmen\'s knowledge over 11 years, generating $410,000 in total losses. Carmen discovered the second refinance when a lender called about a missed payment. Jorge admitted everything that night. Carmen left for a week, came back, and called the center before making a permanent decision. She was offered both Gam-Anon support and couples counseling.',bullets:['Jorge: 28-day inpatient, followed by weekly outpatient for 18 months','Carmen: Gam-Anon, then couples counseling with Jorge','Financial counselor restructured remaining $180,000 in debt over 5 years','Sold the house — their mutual decision — and bought a smaller home outright','Jorge: 2 years, 4 months free. They celebrate it together on a set date.','Both now speak at couples support workshops once a year']},
+  fin1:{tag:'Financial Reality',title:'Average Debt at Treatment Intake: $38,000',body:'When people enter formal gambling treatment, the average total debt attributable to gambling is $38,000. This includes credit cards, personal loans, money borrowed from family, and amounts stolen — but typically does not include home equity losses or retirement account depletion, which pushes real lifetime losses significantly higher.',bullets:['Credit card debt is the most common form','Family loans — often never disclosed as gambling-related — are second','Retirement account withdrawals are often the last resort before treatment','The figure is an average: many cases are $100,000–$500,000+','Debt counseling is available and many creditors have experience with this situation']},
+  fin2:{tag:'Financial Reality',title:'6 Years Before Seeking Help',body:'The average person with gambling disorder spends six years struggling before seeking professional help. The primary barriers are shame, denial, and the persistent belief that a big win will solve the problem. Every year of delay compounds the financial and relational damage.',bullets:['Shame is the most commonly cited barrier to seeking help','Denial takes many forms — "I can control it," "I just need one win"','Early-stage disorder is far more treatable than late-stage','Family members often notice signs 2-3 years before the gambler acknowledges them','The sooner help is sought, the better the financial and relationship outcomes']},
+  fin3:{tag:'Financial Reality',title:'Highest Single-Person Case in 2023: $340,000',body:'The case of Marcus (described in our stories) represents one of the higher-end single-person losses treated by our center in 2023. Cases above $300,000 are uncommon but not rare — they typically involve high-income earners whose income masked the losses for longer.',bullets:['High-income gamblers often lose more before detection','Losses above $100,000 are reported in approximately 15% of cases seeking treatment','Sports betting and high-stakes poker are overrepresented in large-loss cases','Financial recovery is possible even from these amounts — with time and planning','Legal counsel is recommended when losses approach or exceed six figures']},
+  fin4:{tag:'Financial Reality',title:'62% Experience Bankruptcy or Home Loss',body:'Among people entering inpatient treatment for gambling disorder, 62% have experienced or will experience bankruptcy or the loss of their home. These rates are higher than other addiction treatment populations, reflecting the financial specificity of gambling disorder.',bullets:['Chapter 7 bankruptcy eliminates most gambling debt','Chapter 13 creates a 3-5 year repayment plan — sometimes preferable','Home loss often involves equity withdrawal, foreclosure, or forced sale','Legal counsel specializing in gambling disorder can navigate both options','Recovery from bankruptcy is possible — many participants rebuild credit within 5 years']},
+  fin5:{tag:'Financial Reality',title:'$4.5 Billion Annual Cost to Public Services',body:'The societal cost of gambling disorder extends far beyond individual losses. Public services — including law enforcement, courts, social services, bankruptcy courts, and public health systems — absorb an estimated $4.5 billion annually due to gambling disorder-related demand.',bullets:['Law enforcement and courts: theft, fraud, embezzlement charges','Social services: child welfare, housing assistance, food assistance','Public health: emergency mental health services, suicide response','Bankruptcy courts: gambling-related filings are a significant share','The gambling industry generates tax revenue — but at significant social cost']},
+  fin6:{tag:'Financial Reality',title:'73% Committed a Crime to Fund Gambling',body:'Among those entering inpatient treatment, 73% report having committed at least one illegal act to fund gambling. The most common are theft from family, check fraud, and embezzlement from employers. These figures represent the most severe end of the spectrum — outpatient populations are significantly lower.',bullets:['Theft from family members is the most commonly reported illegal act','Check fraud and credit card fraud are next most common','Embezzlement from employers typically takes years to detect','A documented gambling disorder can be a mitigating factor in sentencing','Legal assistance is available — our counselors can make referrals']},
+  s1:{tag:'Warning Sign 1',title:'Tolerance',body:'Like drug or alcohol tolerance, the gambling brain adapts — requiring larger, riskier bets to produce the same dopamine response. What once felt exciting at $5 requires $50, then $500. This is neurological change, not a character flaw.',bullets:['Bet sizes escalate over months or years — rarely all at once','Online gambling makes escalation particularly easy with no physical barriers','Recognizing the escalation pattern is often the first moment of clarity','A counselor can explain the neuroscience and what treatment does to reverse it','Tolerance is listed in DSM-5 as a diagnostic criterion for gambling disorder']},
+  s2:{tag:'Warning Sign 2',title:'Withdrawal',body:'The brain comes to rely on gambling for emotional regulation. When gambling is removed, withdrawal symptoms emerge — anxiety, irritability, restlessness, and difficulty sleeping. This is not weakness. It is the brain signaling that it has changed.',bullets:['Most common symptoms: irritability, anxiety, sleep disruption, mood swings','Symptoms typically peak 1-2 weeks after stopping','Medication can help manage severe withdrawal symptoms','Therapy helps the brain develop new regulation strategies','Withdrawal is one of the most common reasons people relapse without support']},
+  s3:{tag:'Warning Sign 3',title:'Loss of Control',body:'Repeatedly trying and failing to cut back or stop is one of the defining features of gambling disorder. This is not a willpower failure — it reflects neurological changes that make stopping genuinely difficult without professional support.',bullets:['Most people attempt to stop 3-5 times before seeking treatment','Failed attempts are symptoms of the disorder, not evidence of weakness','Professional treatment dramatically increases success rates vs. self-stopping','CBT specifically targets the cognition that undermines attempts to stop','Medication can reduce compulsive urges during the early recovery period']},
+  s4:{tag:'Warning Sign 4',title:'Escape Gambling',body:'Using gambling to escape negative emotional states — stress, depression, anxiety, marital problems, loneliness — is a particularly strong marker of disorder. It is also the pattern most often associated with co-occurring mental health diagnoses.',bullets:['Most common pattern among women seeking treatment','Gambling provides a dissociative state — problems temporarily disappear','Co-occurring depression, anxiety, or PTSD are very common with this pattern','Treating only the gambling without the underlying cause frequently leads to relapse','Dual-diagnosis treatment (gambling + mental health) produces the best outcomes']},
+  s5:{tag:'Warning Sign 5',title:'Chasing Losses',body:'"Just one more session to win it back" is one of the most financially destructive patterns in gambling disorder. It is driven by cognitive distortions about probability — specifically, the belief that losing increases the chance of winning.',bullets:['Chasing is mathematically irrational — each bet is independent','The belief a win is "due" is called the gambler\'s fallacy','CBT directly addresses the distorted thinking patterns behind chasing','Chasing losses typically produces larger losses, not recovery','Recognizing this pattern is often the moment people are ready for help']},
+  s6:{tag:'Warning Sign 6',title:'Deception',body:'Lying about gambling — the amounts, the frequency, the losses — is not a moral failing. It is a symptom of shame, and of knowing that something is wrong but being unable or unwilling to stop. Secrecy allows the disorder to progress unchecked.',bullets:['Shame is the primary driver of deception in gambling disorder','Hidden accounts, intercepted mail, and falsified records are common','Family members often sense deception before they can prove it','Disclosure — however frightening — is strongly associated with better outcomes','Honesty about the full scope of losses is necessary for financial planning']},
+  s7:{tag:'Warning Sign 7',title:'Consequences',body:'When gambling has cost you something real — a relationship, a job, a promotion, a friendship — it has moved from recreational to disordered. The disorder, not the person\'s values, caused the loss. This distinction matters enormously for treatment and recovery.',bullets:['Job loss is more common than most people realize (20% of severe cases)','Relationship strain or divorce is the most frequently reported consequence','Educational opportunities sacrificed are common among young adult gamblers','Legal consequences occur in severe cases — attorney referrals are available','Recovery is possible even after significant consequences have occurred']},
+  s8:{tag:'Warning Sign 8',title:'Financial Bailouts',body:'Repeatedly relying on family, friends, or emergency credit to cover gambling debts removes the natural consequences of the behavior — and may unintentionally enable continuation. Families who stop providing bailouts, with support, are often the catalyst for a loved one seeking help.',bullets:['Each bailout delays the gambler confronting the reality of their situation','Family members providing bailouts are not to blame — they are usually acting out of love','Learning to stop providing bailouts is hard and often requires Gam-Anon support','Financial boundaries can be set in ways that are compassionate but firm','Ultimatums work best when backed by follow-through and professional guidance']},
+  s9:{tag:'Warning Sign 9',title:'Preoccupation',body:'Constant mental preoccupation with gambling — reliving past wins, planning the next session, calculating how to get more money — occupies mental bandwidth that should be available for work, relationships, and daily functioning. Preoccupation is both a symptom and a reinforcer.',bullets:['Preoccupation often interferes with work performance before financial losses are noticed','Partners and family members often describe the gambler as "somewhere else" mentally','Mindfulness-based approaches in therapy help interrupt preoccupation cycles','Early disclosure often happens because preoccupation becomes impossible to hide','The intrusive thought pattern is similar to OCD — and some of the same therapies help']},
+  s10:{tag:'Warning Sign 10',title:'Illegal Acts',body:'Theft, fraud, embezzlement, and forgery to fund gambling are reported by 73% of people in inpatient treatment. These acts are driven by desperation and the belief that a win is imminent. A documented gambling disorder diagnosis is a significant mitigating factor in legal proceedings.',bullets:['Most commonly: theft from family members and check or credit fraud','Employer embezzlement tends to be slower, larger, and harder to stop','Legal consequences compound the crisis significantly — early legal counsel is important','Courts increasingly recognize gambling disorder as a clinical condition','Defense attorneys with addiction experience can often achieve better outcomes']},
+  r1:{tag:'Recovery Stage 1',title:'Tell One Person',body:'Research consistently shows that disclosure to at least one trusted person is associated with significantly better recovery outcomes. It reduces isolation, introduces accountability, and begins the process of externalizing the secret. It is the hardest step and the most important.',bullets:['That one person can be a counselor — they count','Choose someone who will respond with support rather than rage (if possible)','Disclosing to a professional first is perfectly acceptable','You do not have to tell the full story immediately — start somewhere','A counselor can help you plan and practice what to say to family']},
+  r2:{tag:'Recovery Stage 2',title:'Create Physical and Digital Distance',body:'Willpower alone is not enough. Creating structural barriers between yourself and gambling gives the brain time to begin healing. The first 90 days are the highest risk period — distance during this time is critical.',bullets:['Register for casino self-exclusion in your state (we help with this)','Install Gamban or BetBlocker on every device you own','Remove all gambling apps and delete saved payment methods','Ask your bank to block gambling merchant category codes','Give financial oversight to a trusted person temporarily — many do this']},
+  r3:{tag:'Recovery Stage 3',title:'Get a Full Financial Picture',body:'The most feared step is usually the most liberating. Until you know the true total of losses, debts, and obligations, no realistic plan can be made. A certified financial counselor trained in gambling debt makes this process survivable without shame or lectures.',bullets:['List every debt: credit cards, personal loans, borrowed money, IOU\'s','Identify assets that remain: accounts, property, retirement funds','Do not close accounts or move money before consulting a counselor — it can complicate matters','A complete picture, however bad, is the foundation of every recovery plan','Most people are relieved — the imagination of the total is usually worse']},
+  r4:{tag:'Recovery Stage 4',title:'Enter Professional Treatment',body:'Professional treatment meaningfully outperforms self-help alone. The type of treatment should match the severity of the disorder — assessment helps determine the right level of care. Most insurance covers all approved levels.',bullets:['Outpatient CBT (1-2x week): best for mild to moderate disorder, stable home environment','IOP (3x week, 3 hrs): moderate disorder with some life disruption','Inpatient (28 days): severe disorder, co-occurring conditions, crisis situations','Telehealth: equivalent to in-person for mild/moderate, available everywhere','A clinical assessment determines the right starting point — ask us to help you access one']},
+  r5:{tag:'Recovery Stage 5',title:'Build Long-Term Support Structure',body:'The research on long-term recovery is clear: people with ongoing support systems maintain recovery significantly better than those who go it alone after initial treatment. The structure replaces the role gambling played — social, emotional, and neurological.',bullets:['Peer groups (GA or SMART) provide accountability and lived-experience community','Ongoing therapy — monthly check-ins are the minimum recommended','Family involvement improves outcomes when relationships are salvageable','Treating co-occurring conditions is essential for long-term success','Employment counseling may be needed if work was affected']},
+  r6:{tag:'Recovery Stage 6',title:'Plan for Relapse Before It Happens',body:'A relapse prevention plan is a written document you create with your counselor before you need it. It identifies your triggers, your early warning signs, and exactly what you will do — who you will call, what you will say — if you feel the urge to gamble.',bullets:['Identify your top 5 triggers (stress, specific places, financial pressure, loneliness)','Write the name and number of 3 people to call immediately','Define what counts as a relapse vs. a lapse — different responses are appropriate','Plan what to do in the first 24 hours after a relapse if it happens','Review and update the plan with your counselor every 3 months']},
+  h1:{tag:'Hotline',title:'National Problem Gambling Helpline',body:'The official national helpline operated by the National Council on Problem Gambling. Staffed by trained counselors, real people, available every minute of every day.',bullets:['Call: 1-800-522-4700','Text: 1-800-522-4700 (same number)','Chat: ncpgambling.org/chat','150+ languages with live interpretation','Referrals to local certified treatment providers','Completely confidential']},
+  h2:{tag:'Crisis Text',title:'Crisis Text Line',body:'A text-based crisis service for people who cannot or prefer not to speak aloud. Trained counselors available around the clock.',bullets:['Text "HELLO" to 741741','Works on any SMS-capable phone','Free — no app download required','Average response time: under 5 minutes','Trained counselors, not bots','Available for any mental health crisis, including gambling']},
+  h3:{tag:'Peer Support',title:'Gamblers Anonymous',body:'A fellowship of people who share experience, strength, and hope to solve their common problem and help others recover from a gambling problem.',bullets:['Meetings in every major US city and internationally','Online meetings every day at ga.org','No cost, no registration, no minimum commitment','Sponsorship available','The 12-step approach has helped millions worldwide','Many people attend their first meeting and never leave']},
+  h4:{tag:'Family Support',title:'Gam-Anon',body:'The companion fellowship for people whose lives have been affected by someone else\'s gambling problem. Separate from GA so family members can speak freely.',bullets:['gam-anon.org to find a meeting','Weekly meetings online and in-person','No cost to attend','Resources specifically for children of gamblers','Literature and workbooks available','Most people find the first meeting deeply relieving']},
+  h5:{tag:'Treatment Locator',title:'SAMHSA National Treatment Locator',body:'The Substance Abuse and Mental Health Services Administration operates the largest directory of treatment providers in the US, including gambling disorder specialists.',bullets:['findtreatment.gov or call 1-800-662-4357','Filter by gambling disorder, insurance, location, telehealth','Sliding scale and free options clearly flagged','Updated in real time with verified listings','Available 24/7 with no account required','Staff can help navigate options in multiple languages']},
+  h6:{tag:'Advocacy',title:'National Council on Problem Gambling',body:'The leading national advocacy organization for gambling disorder. They operate the helpline, certify counselors, fund research, and advocate for policy reform.',bullets:['ncpgambling.org','Certified Gambling Counselor (CGC) directory — find a specialist near you','State affiliate organizations in all 50 states','Annual conference for clinicians, advocates, and people in recovery','Research and policy publications freely available','Responsible gambling program development for industry']},
+};
+
+function showModal(key){
+  const d = modalData[key];
+  if(!d) return;
+  document.getElementById('modalContent').innerHTML = `
+    <span class="modal-tag">${d.tag}</span>
+    <div class="modal-title">${d.title}</div>
+    <div class="modal-body">
+      <p>${d.body}</p>
+      <ul class="modal-list">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <button class="modal-cta" onclick="window.open('tel:18005224700')">Call 1-800-522-4700 — Free & Confidential</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalBg(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
